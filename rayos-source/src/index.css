@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN SYSTEM NOTES — v3
+   ------------------------------------------------------------
+   Not a themed website: a temporary space assembled for one day.
+   Ground is a blue-black ink and a warm putty, never a flat
+   "punk" black. Three interior accents (bottle green, denim,
+   terracotta) rotate across material placeholders with no
+   subject grouping; one bright, acid signal colour is reserved
+   for rare, deliberate brightness — the "sudden brightness" beat
+   against otherwise deep colour. The eclipse is never drawn: it
+   shows up once, as an actual circular absence — a hole cut
+   through a colour field — and nowhere else. A thin plan-line
+   with small coordinate ticks threads every scene together, the
+   way a reference line runs through a set of architectural
+   drawings. Fraunces (a warm, idiosyncratic display serif) is
+   used at dramatic, uneven scale and occasional rotation; Work
+   Sans reads; IBM Plex Mono labels, the way a signage plate would.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-paper text-ink font-sans;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: theme("colors.signal");
+    color: theme("colors.ink");
+  }
+}
+
+:focus-visible {
+  outline: 3px solid theme("colors.signal");
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the photo-wall upload control is a real, visually-hidden file
+   input — this puts the focus ring on its visible label sibling
+   instead, so keyboard users still get a clear indicator */
+.upload-slot:focus-visible + .upload-slot-label {
+  outline: 3px solid theme("colors.signal");
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 5vw;
+  top: -100px;
+  z-index: 1000;
+  background: theme("colors.signal");
+  color: theme("colors.ink");
+  font-family: theme("fontFamily.mono");
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 1rem;
+  transition: top 0.2s cubic-bezier(0.16, 0.84, 0.32, 1);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 0.84, 0.32, 1),
+    transform 0.6s cubic-bezier(0.16, 0.84, 0.32, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   MATERIAL TEXTURES — crisp cut edges, never torn/taped
+   ============================================================ */
+
+/* cut-paper fragment — a straight-edged irregular polygon, lifted
+   off the surface with a soft shadow rather than a jagged tear */
+.fragment-shape {
+  clip-path: polygon(6% 0%, 100% 8%, 94% 100%, 0% 88%);
+  box-shadow: 0 14px 28px -10px rgba(21, 26, 31, 0.32), 0 3px 6px rgba(21, 26, 31, 0.14);
+}
+
+/* fine domestic pattern — a restrained dot grid, not a wallpaper motif */
+.plate-pattern {
+  background-image: radial-gradient(rgba(21, 26, 31, 0.22) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+/* duotone print treatment */
+.print-duo {
+  background-image: linear-gradient(155deg, var(--print-a) 0%, var(--print-b) 100%);
+}
+
+/* a sheet of many small frames — structural, not thematic */
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  background: theme("colors.ink");
+  padding: 3px;
+  overflow: hidden;
+}
+.index-grid span {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(234, 226, 211, 0.35);
+}
+
+/* ============================================================
+   APERTURE — the eclipse felt as a circular absence
+   ============================================================ */
+.aperture-hole {
+  -webkit-mask-image: radial-gradient(
+    circle at var(--ax, 50%) var(--ay, 50%),
+    transparent var(--ar, 90px),
+    black calc(var(--ar, 90px) + 1px)
+  );
+  mask-image: radial-gradient(
+    circle at var(--ax, 50%) var(--ay, 50%),
+    transparent var(--ar, 90px),
+    black calc(var(--ar, 90px) + 1px)
+  );
+}
+
+/* ============================================================
+   PLAN-LINE — the recurring reference thread
+   ============================================================ */
+.plan-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--plan-x, 6%);
+  width: 1px;
+  background: currentColor;
+  opacity: 0.22;
+}
+.plan-tick {
+  position: absolute;
+  top: var(--tick-pos, 8%);
+  left: calc(var(--plan-x, 6%) - 5px);
+  width: 11px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+@media (max-width: 639px) {
+  .plan-line {
+    top: var(--plan-x, 6%);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+  }
+  .plan-tick {
+    top: calc(var(--plan-x, 6%) - 5px);
+    left: var(--tick-pos, 8%);
+    width: 1px;
+    height: 11px;
+  }
+}
+
+/* materials collage — reinterpreted per breakpoint, not stacked:
+   mobile is a dense two-column archive index (grid, in MaterialsCollage.tsx),
+   desktop is a scattered absolute collage positioned by each item's
+   own --x/--y/--w/--r custom properties. */
+.materials-canvas {
+  position: relative;
+}
+@media (min-width: 640px) {
+  .materials-canvas {
+    min-height: 900px;
+  }
+}
+.collage-item {
+  position: static;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  transform: none;
+}
+@media (min-width: 640px) {
+  .collage-item {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    max-width: none;
+    margin: 0;
+    transform: rotate(var(--r));
+  }
+}
